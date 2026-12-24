@@ -1,0 +1,24 @@
+{
+  "name": "hyadi-for-solcast",
+  "displayName": "Hyadi for Solcast",
+  "version": "0.2.4",
+  "description": "Beta. Read-only access to your Solcast satellite irradiance and weather: time series, monthly summaries, transposition to single-axis trackers and soiling losses with the HSU and Kimber models, with ready-made tables for Excel, Power BI and Tableau, and clients for R and Python. Unofficial, by Hyadi Analytics.",
+  "author": { "name": "Hyadi Analytics", "url": "https://hyadi.energy" },
+  "homepage": "https://hyadi.energy",
+  "license": "MIT",
+  "keywords": ["solar", "irradiance", "satellite", "weather", "single-axis-tracker", "transposition", "time-series", "excel", "power-bi", "tableau", "r", "python"],
+  "mcpServers": {
+    "solcast": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/server/index.mjs"],
+      "env": {
+        "SOLCAST_API_KEY": "${user_config.api_key}",
+        "SOLCAST_OUTPUT_DIR": "${user_config.output_dir}"
+      }
+    }
+  },
+  "userConfig": {
+    "api_key": { "type": "string", "title": "API key", "description": "From your own Solcast account. Solcast does not allow sharing keys.", "sensitive": true, "required": true },
+    "output_dir": { "type": "string", "title": "Folder for saved files", "description": "Where workbooks and CSVs are saved. Empty means solcast in your Downloads folder.", "default": "" }
+  }
+}
