@@ -1,6 +1,6 @@
 {
   "name": "hyadi-for-solcast",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "private": true,
   "type": "module",
   "scripts": { "test": "node --test --test-force-exit test/client.test.mjs test/solar.test.mjs test/soiling.test.mjs test/server.test.mjs test/clients.test.mjs", "pack": "node mcpb/pack.mjs" },

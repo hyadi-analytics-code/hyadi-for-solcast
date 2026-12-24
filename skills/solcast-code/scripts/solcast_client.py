@@ -7,6 +7,7 @@ Needs pandas, pvlib and weather.py in the same folder. Set SOLCAST_API_KEY in th
 """
 import json
 import os
+import re
 import time
 import urllib.error
 import urllib.parse
@@ -32,7 +33,10 @@ def _get(path, **query):
     parts = urllib.parse.urlsplit(base)
     if parts.scheme != "https" and parts.hostname not in ("localhost", "127.0.0.1"):
         raise ValueError("The Solcast address must use https.")
-    request = urllib.request.Request(f"{base}/data/{path}/radiation_and_weather?{urllib.parse.urlencode({**query, 'format': 'json;version=3'})}", headers={"Authorization": f"Bearer {os.environ['SOLCAST_API_KEY']}"})
+    key = os.environ["SOLCAST_API_KEY"]
+    if not re.fullmatch(r"[\x21-\x7e]+", key):
+        raise ValueError("SOLCAST_API_KEY contains a space, a line break or another character that does not belong in it.")  # Python would repeat it in full in its own message
+    request = urllib.request.Request(f"{base}/data/{path}/radiation_and_weather?{urllib.parse.urlencode({**query, 'format': 'json;version=3'})}", headers={"Authorization": f"Bearer {key}"})
     for attempt in range(5):
         try:
             with urllib.request.build_opener(_NoRedirect).open(request, timeout=180) as response:

@@ -2,7 +2,7 @@
 
 Ask Claude for satellite irradiance and weather at your solar sites, and get an answer in a sentence or a finished Excel workbook. Hyadi for Solcast reads the data from your own Solcast account, calculates the irradiance on your trackers with your GCR, and estimates soiling losses.
 
-**Status: beta, version 0.2.4.** The tracker calculation agrees with pvlib within 0.2% on six test trackers, and both soiling models agree with pvlib on six test cases. We have run it on live Solcast data at seven sites from a Mac, and checked its timestamps against two NOAA ground stations. We have not yet tested it on Windows, or against a pyranometer mounted on a tracker.
+**Status: beta, version 0.2.5.** The tracker calculation agrees with pvlib within 0.2% on six test trackers, and both soiling models agree with pvlib on six test cases. We have run it on live Solcast data at seven sites from a Mac, and checked its timestamps against two NOAA ground stations. We have not yet tested it on Windows, or against a pyranometer mounted on a tracker.
 
 This is an independent project by Hyadi Analytics, made with help from Claude. Solcast and DNV did not make it, endorse it or support it. Solcast is a trademark of its owner. You need your own Solcast account and API key.
 

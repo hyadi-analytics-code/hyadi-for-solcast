@@ -210,7 +210,8 @@ export function createTools(adapter, dir) {
   // The step to read: as asked for, or for tracker maths no coarser than trackerStep.
   function readStep(resolution, tracker, quarter) {
     if (!(resolution in FINE) && !tracker && steps.includes(DAY / 60_000)) return DAY / 60_000;
-    const wanted = FINE[resolution] ?? 60, fit = steps.filter((n) => wanted % n === 0 && (!quarter || quarter % n === 0)); // days that begin on the half hour need shorter steps
+    const wanted = FINE[resolution] ?? 60, whole = steps.filter((n) => wanted % n === 0), short = whole.filter((n) => !quarter || quarter % n === 0); // days that begin on the half hour need shorter steps
+    const fit = short.length ? short : whole; // hourly data has none, so there each hour counts for the day in which it starts
     return Math.max(...(tracker ? fit.filter((n) => n <= trackerStep || n === Math.min(...fit)) : fit));
   }
 
