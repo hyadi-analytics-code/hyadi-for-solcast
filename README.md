@@ -25,7 +25,7 @@ All live tests used Solcast's open points, the places that do not count against 
 This takes about five minutes, on a Mac or on Windows. You do not need to install anything else.
 
 1. **Get your API key.** Sign in to your Solcast account and copy the key. Keep it out of the chat, because anything you type there stays in the conversation.
-2. **Download the extension.** Take `hyadi-for-solcast.mcpb` from the [latest release](https://github.com/hyadi-analytics-code/hyadi-for-solcast/releases/latest).
+2. **Download the extension.** Get [`hyadi-for-solcast.mcpb`](https://github.com/hyadi-analytics-code/hyadi-for-solcast/raw/main/download/hyadi-for-solcast.mcpb).
 3. **Install it.** Double-click the file and select **Install**. If it does not open in Claude, go to Settings > Extensions in the desktop app and install it from there.
 4. **Enter the key** in the window that opens. Leave the folder empty to save files in `Downloads/solcast`.
 5. **Check that it works.** Start a new chat and ask for a site that does not count against your Solcast plan:
