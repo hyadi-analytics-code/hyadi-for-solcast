@@ -2,9 +2,23 @@
 
 Ask Claude for satellite irradiance and weather at your solar sites, and get an answer in a sentence or a finished Excel workbook. Hyadi for Solcast reads the data from your own Solcast account, calculates the irradiance on your trackers with your GCR, and estimates soiling losses.
 
-**Status: beta, version 0.2.5.** The tracker calculation agrees with pvlib within 0.2% on six test trackers, and both soiling models agree with pvlib on six test cases. We have run it on live Solcast data at seven sites from a Mac, and checked its timestamps against two NOAA ground stations. We have not yet tested it on Windows, or against a pyranometer mounted on a tracker.
+**Status: beta, version 0.2.5.** The tracker calculation agrees with pvlib within 0.2% on six test trackers, and both soiling models agree with pvlib on six test cases. We have run it on live Solcast data at seven of Solcast's open points. See [What we have tested](#what-we-have-tested).
 
 This is an independent project by Hyadi Analytics, made with help from Claude. Solcast and DNV did not make it, endorse it or support it. Solcast is a trademark of its owner. You need your own Solcast account and API key.
+
+## What we have tested
+
+We ran the live tests on 24 December 2026, from a Mac, with versions 0.1.0 to 0.2.2. The later versions changed the guide, the tracker notes, a check in the Python script and one line that picks the time step. We have not repeated the live tests on them.
+
+All live tests used Solcast's open points, the places that do not count against a Solcast plan: Fort Peck, Goodwin Creek, Grand Canyon, Sydney Opera House, Stonehenge, Giza and the Taj Mahal.
+
+| Tested on live data | Not tested yet |
+|---|---|
+| Irradiance and weather, from 5 minutes to monthly | A site that is not an open point |
+| Tracker irradiance, next to Solcast's own value | A pyranometer mounted on a tracker |
+| HSU and Kimber soiling, next to Solcast's own values | A soiling station or a wash test |
+| GHI, DNI, DHI and timestamps for June 2025, against the NOAA stations at Fort Peck and Goodwin Creek | Windows |
+| Excel workbooks | The R and Python scripts, which have only run on simulated data |
 
 ## Install it in the Claude desktop app
 
