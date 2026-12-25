@@ -25,6 +25,13 @@ for (const [language, command] of Object.entries(LANGUAGES)) {
     assert.deepEqual([rows[5].ghi_w_m2, rows[6].ghi_w_m2, rows[17].ghi_w_m2, rows[18].ghi_w_m2], [0, 1000, 1000, 0]);
     assert.ok(log.every((l) => l.method === "GET"));
   });
+  test(`${language}: 5, 10, 15 and 30-minute steps add up to the same day`, { timeout: 120_000 }, async () => {
+    for (const minutes of [5, 10, 15, 30]) {
+      const rows = await ask(`get_timeseries(0, 0, "2025-06-01", "2025-06-02", "${minutes}minute")`);
+      assert.equal(rows.length, 1440 / minutes);
+      assert.ok(Math.abs(rows.reduce((s, r) => s + r.ghi_w_m2, 0) * minutes / 60_000 - 12) < 1e-6, `${minutes} minutes`);
+    }
+  });
   test(`${language}: monthly summary on the site's own dates, with gaps shown and not filled`, { timeout: 120_000 }, async () => {
     state.drop = (t) => t >= Date.UTC(2025, 1, 10) && t < Date.UTC(2025, 1, 17); // a week of February
     const rows = await ask('get_monthly_summary(0, 0, "2025-01-01", "2025-04-01", time_zone="Europe/Madrid")');

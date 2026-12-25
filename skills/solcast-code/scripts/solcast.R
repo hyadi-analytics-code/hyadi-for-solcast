@@ -21,10 +21,10 @@ SOLCAST_VARIABLES <- c(ghi = "ghi_w_m2", dni = "dni_w_m2", dhi = "dhi_w_m2", air
 
 # One row per period, stamped with its start and end in UTC. start is included and end is not. Dates are in the site's own time.
 # Each 31 days is one request on your Solcast plan. Save the result, so that you do not pay for it twice.
-get_timeseries <- function(latitude, longitude, start, end, resolution = c("hourly", "5minute", "15minute", "daily", "monthly", "yearly"), time_zone = NULL, site_name = NULL,
+get_timeseries <- function(latitude, longitude, start, end, resolution = c("hourly", "5minute", "10minute", "15minute", "30minute", "daily", "monthly", "yearly"), time_zone = NULL, site_name = NULL,
                            variables = c("ghi", "dni", "dhi", "air_temp", "wind_speed_10m", "albedo")) {
   resolution <- match.arg(resolution); time_zone <- .zone(time_zone, longitude)
-  minutes <- switch(resolution, "5minute" = 5, "15minute" = 15, 60); step <- minutes * 60
+  minutes <- switch(resolution, "5minute" = 5, "10minute" = 10, "15minute" = 15, "30minute" = 30, 60); step <- minutes * 60
   unknown <- setdiff(variables, names(SOLCAST_VARIABLES)); if (length(unknown)) stop("Unknown variables: ", paste(unknown, collapse = ", "))
   now <- floor(as.numeric(Sys.time()) / step) * step; edge <- now - 7 * 86400
   from <- floor(as.numeric(.instant(start, time_zone)) / step) * step; to <- min(as.numeric(.instant(end, time_zone)), now)

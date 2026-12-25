@@ -97,13 +97,13 @@ test("5 and 15 minutes: the same energy and soiling as by the hour", async () =>
   const wet = Date.UTC(2025, 4, 10, 3); // 10 mm in one hour
   state.rain = (t) => (t >= wet && t < wet + 3_600_000 ? 10 : 0);
   const locations = at(), day = { locations, start: "2025-06-01", end: "2025-06-02" }, sum = (rows, c) => rows.reduce((s, r) => s + r[c], 0), got = {};
-  for (const [resolution, n] of [["5minute", 288], ["15minute", 96], ["hourly", 24]]) {
+  for (const [resolution, n] of [["5minute", 288], ["15minute", 96], ["30minute", 48], ["hourly", 24]]) {
     const plain = rowsOf(await call("get_timeseries", { ...day, resolution })), poa = rowsOf(await call("transpose_tracker", { ...day, resolution, compare_with_platform: true })), dirt = rowsOf(await call("get_soiling_losses", { ...day, resolution, warm_up_days: 31, compare_with_platform: true }));
     for (const rows of [plain, poa, dirt]) assert.deepEqual([rows.length, Date.parse(rows[1].period_start) - Date.parse(rows[0].period_start)], [n, 86_400_000 / n]);
     got[resolution] = { ghi: sum(plain, "ghi_w_m2") / n * 0.024, poa: sum(poa, "poa_w_m2") / n * 0.024, own: sum(poa, "platform_poa_w_m2") / n * 0.024, rain: sum(plain, "precipitation_mm"), light: sum(dirt, "poa_kwh_m2"), hsu: dirt.at(-1).hsu_loss_percent, kimber: dirt.at(-1).kimber_loss_percent };
     assert.ok(Math.abs(got[resolution].light - got[resolution].poa) < 0.03);
   }
-  for (const r of ["5minute", "15minute"]) for (const [k, v] of Object.entries(got[r])) assert.ok(Math.abs(v - got.hourly[k]) <= 0.012 * got.hourly[k] + 0.001, `${r} ${k}: ${v} and ${got.hourly[k]}`);
+  for (const r of ["5minute", "15minute", "30minute"]) for (const [k, v] of Object.entries(got[r])) assert.ok(Math.abs(v - got.hourly[k]) <= 0.012 * got.hourly[k] + 0.001, `${r} ${k}: ${v} and ${got.hourly[k]}`);
   await assert.rejects(call("get_timeseries", { ...day, end: "2025-06-08", resolution: "5minute" }), /2016 rows.*save_dataset/);
 });
 

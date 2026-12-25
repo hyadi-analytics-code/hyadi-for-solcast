@@ -1,7 +1,7 @@
 {
   "name": "hyadi-for-solcast",
   "displayName": "Hyadi for Solcast",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "description": "Beta. Read-only access to your Solcast satellite irradiance and weather: time series, monthly summaries, transposition to single-axis trackers and soiling losses with the HSU and Kimber models, with ready-made tables for Excel, Power BI and Tableau, and clients for R and Python. Unofficial, by Hyadi Analytics.",
   "author": { "name": "Hyadi Analytics", "url": "https://hyadi.energy" },
   "homepage": "https://hyadi.energy",

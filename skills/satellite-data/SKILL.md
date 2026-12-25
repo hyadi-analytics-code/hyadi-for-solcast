@@ -19,7 +19,7 @@ description: Get and interpret Solcast satellite irradiance and weather for sola
 - Data read earlier in the session is reused at no cost. Read a long period once instead of month by month.
 - To try things out for free, use one of Solcast's unmetered places with exactly these coordinates: Sydney Opera House -33.8567, 151.2152; Grand Canyon 36.0997, -112.1124; Stonehenge 51.1788, -1.8262; Taj Mahal 27.1751, 78.0421.
 - Give `time_zone` for each place. Without it, days and months follow whole hours from the longitude, without summer time.
-- For 5 or 15 minutes set `resolution` to `5minute` or `15minute`. It costs no more requests than hourly. An answer in the chat holds 1,500 rows, about 5 days of 5-minute data for one place: use `save_dataset` for more, and `csv` for more than about a year.
+- For 5, 15 or 30-minute data set `resolution` to `5minute`, `15minute` or `30minute`. To compare with measured data, use the time step of that data. It costs no more requests than hourly. An answer in the chat holds 1,500 rows, about 5 days of 5-minute data for one place: use `save_dataset` for more, and `csv` for more than about a year.
 
 ## Trackers
 
@@ -45,7 +45,7 @@ Ask for the ground coverage ratio (module width divided by row spacing), the max
 - A plant's logger may stamp the start or the end, in local time or UTC. When satellite and sensor are shifted by one step, check this first.
 - `complete_percent` shows how much of a month has data. Do not compare months that are not complete.
 - The last 7 days come from Solcast's live data. They can still change.
-- Satellite data has its own error, largest for DNI, single hours, snow, haze, coasts and mountains. Use it to find drift and gaps in sensors over weeks and months, not to judge one hour.
+- Satellite data works at 5, 15 and 30 minutes, and can be compared with a sensor interval by interval. Judge the sensor on a run of intervals, because a cloud can reach the pyranometer a few minutes before or after it shows in the satellite value. The error is largest for DNI, broken cloud, snow, haze, coasts and mountains.
 
 ## Using it
 

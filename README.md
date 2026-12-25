@@ -2,13 +2,13 @@
 
 Ask Claude for satellite irradiance and weather at your solar sites, and get an answer in a sentence or a finished Excel workbook. Hyadi for Solcast reads the data from your own Solcast account, calculates the irradiance on your trackers with your GCR, and estimates soiling losses.
 
-**Status: beta, version 0.2.5.** The tracker calculation agrees with pvlib within 0.2% on six test trackers, and both soiling models agree with pvlib on six test cases. We have run it on live Solcast data at seven of Solcast's open points. See [What we have tested](#what-we-have-tested).
+**Status: beta, version 0.2.6.** The tracker calculation agrees with pvlib within 0.2% on six test trackers, and both soiling models agree with pvlib on six test cases. We have run it on live Solcast data at seven of Solcast's open points. See [What we have tested](#what-we-have-tested).
 
 This is an independent project by Hyadi Analytics, made with help from Claude. Solcast and DNV did not make it, endorse it or support it. Solcast is a trademark of its owner. You need your own Solcast account and API key.
 
 ## What we have tested
 
-We ran the live tests on 24 December 2026, from a Mac, with versions 0.1.0 to 0.2.2. The later versions changed the guide, the tracker notes, a check in the Python script and one line that picks the time step. We have not repeated the live tests on them.
+We ran the live tests on 24 December 2026, from a Mac, with versions 0.1.0 to 0.2.2. The later versions changed the guide, the tracker notes, a check in the Python script and the choice of time steps. We have not repeated the live tests on them.
 
 All live tests used Solcast's open points, the places that do not count against a Solcast plan: Fort Peck, Goodwin Creek, Grand Canyon, Sydney Opera House, Stonehenge, Giza and the Taj Mahal.
 
@@ -96,7 +96,7 @@ Both models show timing and order of magnitude. They do not measure the loss at 
 - **Time:** steps up to one hour are in UTC and stamped at the start of the period. Daily, monthly and yearly values use the local dates of each site.
 - **Units:** steps up to one hour are mean W/m². Daily and longer values are kWh/m².
 - **Gaps:** check `complete_percent` before you compare months. Leave out a month below 99.
-- **Accuracy:** satellite data is good over weeks and months, and much weaker for a single cloudy hour. Use it to find sensor drift and gaps, not to judge one hour.
+- **Comparing with a sensor:** use the time step of your own data, such as 5, 15 or 30 minutes. Judge the sensor on a run of intervals, because a cloud can reach the pyranometer a few minutes before or after it shows in the satellite value.
 - **Recent days:** the last seven days can still change.
 
 ## What it costs on your Solcast plan

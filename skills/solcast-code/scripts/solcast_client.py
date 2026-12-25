@@ -57,12 +57,12 @@ def get_timeseries(latitude, longitude, start, end, resolution="hourly", time_zo
 
     Dates are in the site's own time. Each 31 days is one request on your Solcast plan, so save the result.
     """
-    if resolution not in ("5minute", "15minute", "hourly", "daily", "monthly", "yearly"):
+    if resolution not in ("5minute", "10minute", "15minute", "30minute", "hourly", "daily", "monthly", "yearly"):
         raise ValueError("Unknown resolution.")
     if set(variables) - set(VARIABLES):
         raise ValueError(f"Unknown variables: {sorted(set(variables) - set(VARIABLES))}")
     tz = zone(time_zone, longitude)
-    minutes = {"5minute": 5, "15minute": 15}.get(resolution, 60)
+    minutes = {"5minute": 5, "10minute": 10, "15minute": 15, "30minute": 30}.get(resolution, 60)
     step, week, month = pd.Timedelta(minutes=minutes), pd.Timedelta(days=7), pd.Timedelta(days=31)
     now = pd.Timestamp.now("UTC").floor(step)
     edge, a, b = now - week, instant(start, tz).floor(step), min(instant(end, tz), now)
